@@ -3,10 +3,30 @@
  */
 
 import * as z from "zod";
+import { ClosedEnum } from "../types/enums.js";
+
+export const GetSocialBilibiliRepliesSort = {
+  Time: "time",
+  Like: "like",
+  Reply: "reply",
+  Hot: "hot",
+} as const;
+export type GetSocialBilibiliRepliesSort = ClosedEnum<
+  typeof GetSocialBilibiliRepliesSort
+>;
+
+export const GetSocialBilibiliRepliesSort$zodSchema = z.enum([
+  "time",
+  "like",
+  "reply",
+  "hot",
+]).describe(
+  "排序方式。支持 `time`（按时间）、`like`（按点赞）、`reply`（按回复数）、`hot`（按最热）。默认为 `time`。",
+);
 
 export type GetSocialBilibiliRepliesRequest = {
   oid: string;
-  sort?: string | undefined;
+  sort?: GetSocialBilibiliRepliesSort | undefined;
   ps?: string | undefined;
   pn?: string | undefined;
 };
@@ -18,9 +38,7 @@ export const GetSocialBilibiliRepliesRequest$zodSchema: z.ZodType<
   pn: z.string().describe("要获取的页码，从1开始。默认为 `1`。").optional(),
   ps: z.string().describe("每页获取的评论数量，范围是1到20。默认为 `20`。")
     .optional(),
-  sort: z.string().describe(
-    "排序方式。支持 `0/time`（按时间）、`1/like`（按点赞）、`2/reply`（按回复数）、`3/hot/hottest/最热`（按最热）。默认为 `0/time`。",
-  ).optional(),
+  sort: GetSocialBilibiliRepliesSort$zodSchema.optional(),
 });
 
 /**

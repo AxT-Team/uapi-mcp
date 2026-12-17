@@ -32,12 +32,26 @@ export const HolidayType$zodSchema = z.enum([
   "term",
 ]).describe("节日筛选类型，默认 all。");
 
+export const GetMiscHolidayCalendarRegion = {
+  Cn: "CN",
+  Hk: "HK",
+} as const;
+export type GetMiscHolidayCalendarRegion = ClosedEnum<
+  typeof GetMiscHolidayCalendarRegion
+>;
+
+export const GetMiscHolidayCalendarRegion$zodSchema = z.enum([
+  "CN",
+  "HK",
+]).describe("地区代码，支持 `CN`（中国大陆）或 `HK`（中国香港），默认 `CN`。");
+
 export type GetMiscHolidayCalendarRequest = {
   date?: string | undefined;
   month?: string | undefined;
   year?: string | undefined;
   timezone?: string | undefined;
   holiday_type?: HolidayType | undefined;
+  region?: GetMiscHolidayCalendarRegion | undefined;
   include_nearby?: boolean | undefined;
   nearby_limit?: number | undefined;
   exclude_past?: boolean | undefined;
@@ -63,6 +77,9 @@ export const GetMiscHolidayCalendarRequest$zodSchema: z.ZodType<
   ).optional(),
   nearby_limit: z.int().default(7).describe(
     "返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby=true 生效。",
+  ),
+  region: GetMiscHolidayCalendarRegion$zodSchema.optional().describe(
+    "地区代码，支持 `CN`（中国大陆）或 `HK`（中国香港），默认 `CN`。",
   ),
   timezone: z.string().default("Asia/Shanghai").describe(
     "时区名称，默认 Asia/Shanghai。",

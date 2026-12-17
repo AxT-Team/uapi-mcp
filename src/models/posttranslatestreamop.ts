@@ -5,21 +5,51 @@
 import * as z from "zod";
 import { ClosedEnum } from "../types/enums.js";
 
+export const PostTranslateStreamToLang = {
+  Chinese: "中文",
+  English: "英文",
+} as const;
+export type PostTranslateStreamToLang = ClosedEnum<
+  typeof PostTranslateStreamToLang
+>;
+
+export const PostTranslateStreamToLang$zodSchema = z.enum([
+  "中文",
+  "英文",
+]).describe("目标语言，支持：中文、英文");
+
+export const PostTranslateStreamFromLang = {
+  Chinese: "中文",
+  English: "英文",
+  Auto: "auto",
+} as const;
+export type PostTranslateStreamFromLang = ClosedEnum<
+  typeof PostTranslateStreamFromLang
+>;
+
+export const PostTranslateStreamFromLang$zodSchema = z.enum([
+  "中文",
+  "英文",
+  "auto",
+]).describe("源语言，支持：中文、英文、auto（自动检测）。默认为auto");
+
 export type PostTranslateStreamRequest = {
   query: string;
-  to_lang: string;
-  from_lang?: string | undefined;
+  to_lang: PostTranslateStreamToLang;
+  from_lang?: PostTranslateStreamFromLang | undefined;
   tone?: string | undefined;
 };
 
 export const PostTranslateStreamRequest$zodSchema: z.ZodType<
   PostTranslateStreamRequest
 > = z.object({
-  from_lang: z.string().default("auto").describe(
+  from_lang: PostTranslateStreamFromLang$zodSchema.default("auto").describe(
     "源语言，支持：中文、英文、auto（自动检测）。默认为auto",
   ),
   query: z.string().describe("待翻译的文本内容"),
-  to_lang: z.string().describe("目标语言，支持：中文、英文"),
+  to_lang: PostTranslateStreamToLang$zodSchema.describe(
+    "目标语言，支持：中文、英文",
+  ),
   tone: z.string().optional().describe("语气参数，可选"),
 });
 

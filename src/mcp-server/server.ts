@@ -109,6 +109,29 @@ import { tool$webParseGetWebparseExtractimages } from "./tools/webParseGetWebpar
 import { tool$webParseGetWebparseMetadata } from "./tools/webParseGetWebparseMetadata.js";
 import { tool$webParseGetWebTomarkdownAsyncStatus } from "./tools/webParseGetWebTomarkdownAsyncStatus.js";
 import { tool$webParsePostWebTomarkdownAsync } from "./tools/webParsePostWebTomarkdownAsync.js";
+import { tool$aiGetAiModels } from "./tools/aiGetAiModels.js";
+import { tool$dailyGetDailyWord } from "./tools/dailyGetDailyWord.js";
+import { tool$dictionaryGetDictionaryAudio } from "./tools/dictionaryGetDictionaryAudio.js";
+import { tool$dictionaryGetDictionaryLookup } from "./tools/dictionaryGetDictionaryLookup.js";
+import { tool$dictionaryGetDictionarySuggest } from "./tools/dictionaryGetDictionarySuggest.js";
+import { tool$foodGetFoodIngredient } from "./tools/foodGetFoodIngredient.js";
+import { tool$foodGetFoodIngredientDetail } from "./tools/foodGetFoodIngredientDetail.js";
+import { tool$foodGetFoodRecipe } from "./tools/foodGetFoodRecipe.js";
+import { tool$foodGetFoodRecipeDetail } from "./tools/foodGetFoodRecipeDetail.js";
+import { tool$gameGetGameMinecraftBedrockstatus } from "./tools/gameGetGameMinecraftBedrockstatus.js";
+import { tool$gameGetGameMinecraftMods } from "./tools/gameGetGameMinecraftMods.js";
+import { tool$gameGetGameMinecraftVersion } from "./tools/gameGetGameMinecraftVersion.js";
+import { tool$gameGetGameSteamServers } from "./tools/gameGetGameSteamServers.js";
+import { tool$miscGetMiscMovieBoxOffice } from "./tools/miscGetMiscMovieBoxOffice.js";
+import { tool$miscGetMiscMovieRatingRank } from "./tools/miscGetMiscMovieRatingRank.js";
+import { tool$miscGetMiscWeatherHistory } from "./tools/miscGetMiscWeatherHistory.js";
+import { tool$poemGetSayingRandom } from "./tools/poemGetSayingRandom.js";
+import { tool$executionPostExecutionRun } from "./tools/executionPostExecutionRun.js";
+import { tool$imagePostImageMatting } from "./tools/imagePostImageMatting.js";
+import { tool$watermarkPostWatermarkDecode } from "./tools/watermarkPostWatermarkDecode.js";
+import { tool$watermarkPostWatermarkEmbed } from "./tools/watermarkPostWatermarkEmbed.js";
+import { tool$watermarkPostWatermarkLabel } from "./tools/watermarkPostWatermarkLabel.js";
+import { tool$watermarkPostWatermarkProducerCode } from "./tools/watermarkPostWatermarkProducerCode.js";
 
 export function createMCPServer(deps: {
   logger: ConsoleLogger;
@@ -268,6 +291,29 @@ export function createMCPServer(deps: {
   tool(tool$postSensitiveWordAnalyze);
   tool(tool$getSensitiveWordAnalyzeQuery);
   tool(tool$postSensitiveWordQuickCheck);
+  tool(tool$aiGetAiModels);
+  tool(tool$dailyGetDailyWord);
+  tool(tool$dictionaryGetDictionaryAudio);
+  tool(tool$dictionaryGetDictionaryLookup);
+  tool(tool$dictionaryGetDictionarySuggest);
+  tool(tool$foodGetFoodIngredient);
+  tool(tool$foodGetFoodIngredientDetail);
+  tool(tool$foodGetFoodRecipe);
+  tool(tool$foodGetFoodRecipeDetail);
+  tool(tool$gameGetGameMinecraftBedrockstatus);
+  tool(tool$gameGetGameMinecraftMods);
+  tool(tool$gameGetGameMinecraftVersion);
+  tool(tool$gameGetGameSteamServers);
+  tool(tool$miscGetMiscMovieBoxOffice);
+  tool(tool$miscGetMiscMovieRatingRank);
+  tool(tool$miscGetMiscWeatherHistory);
+  tool(tool$poemGetSayingRandom);
+  tool(tool$executionPostExecutionRun);
+  tool(tool$imagePostImageMatting);
+  tool(tool$watermarkPostWatermarkDecode);
+  tool(tool$watermarkPostWatermarkEmbed);
+  tool(tool$watermarkPostWatermarkLabel);
+  tool(tool$watermarkPostWatermarkProducerCode);
 
   if (deps.dynamic) {
     registerDynamicTools(deps.logger, server, getClient, toolMap, scopes);

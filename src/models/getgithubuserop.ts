@@ -29,6 +29,9 @@ export type GetGithubUserRequest = {
   activity?: boolean | undefined;
   activity_scope?: ActivityScope | undefined;
   org?: string | undefined;
+  pinned?: boolean | undefined;
+  repos?: boolean | undefined;
+  repos_limit?: number | undefined;
 };
 
 export const GetGithubUserRequest$zodSchema: z.ZodType<GetGithubUserRequest> = z
@@ -41,6 +44,15 @@ export const GetGithubUserRequest$zodSchema: z.ZodType<GetGithubUserRequest> = z
     ),
     org: z.string().describe(
       "组织登录名。如果传入此参数，会自动视为开启 organization 级别的贡献查询，切勿再同时传 activity_scope=all。",
+    ).optional(),
+    pinned: z.boolean().describe(
+      "是否返回用户的置顶仓库列表（pinned repositories）。",
+    ).optional(),
+    repos: z.boolean().describe(
+      "是否返回用户的公开仓库列表。",
+    ).optional(),
+    repos_limit: z.int().describe(
+      "返回公开仓库列表时的最大数量限制。",
     ).optional(),
     user: z.string().describe(
       "GitHub 用户名（必需符合 GitHub 命名规范：仅限字母、数字、连字符，最长 39 位）。",
