@@ -9,6 +9,7 @@ export type GetMiscTrackingQueryRequest = {
   carrier_code?: string | undefined;
   phone?: string | undefined;
   full?: boolean | undefined;
+  refresh?: boolean | undefined;
 };
 
 export const GetMiscTrackingQueryRequest$zodSchema: z.ZodType<
@@ -22,6 +23,9 @@ export const GetMiscTrackingQueryRequest$zodSchema: z.ZodType<
   ).optional(),
   phone: z.string().describe(
     "收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。",
+  ).optional(),
+  refresh: z.boolean().describe(
+    "是否跳过缓存强制刷新最新物流轨迹（可选，默认 false）。",
   ).optional(),
   tracking_number: z.string().describe(
     "快递单号，通常是一串10-20位的数字或字母数字组合。",

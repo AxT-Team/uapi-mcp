@@ -6,18 +6,27 @@ import * as z from "zod";
 import { ClosedEnum } from "../types/enums.js";
 
 /**
- * 包含待检测关键词列表 `keywords` 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。
+ * 包含待检测关键词 `keyword`（推荐）或兼容旧版 `keywords` 数组的 JSON 对象。后端同时支持 `keyword` 与 `keywords`（优先 `keyword`）。单条关键词最多 1,000 字符，总字符数最多 20,000。
  */
-export type PostSensitiveWordAnalyzeRequest = { keywords: Array<string> };
+export type PostSensitiveWordAnalyzeRequest = {
+  keyword?: string | undefined;
+  keywords?: Array<string> | undefined;
+};
 
 export const PostSensitiveWordAnalyzeRequest$zodSchema: z.ZodType<
   PostSensitiveWordAnalyzeRequest
 > = z.object({
+  keyword: z.string().describe(
+    "要分析的单个关键词（推荐）。单条关键词最多 1,000 字符。",
+  ).optional(),
   keywords: z.array(z.string()).describe(
-    "要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。",
-  ),
-}).describe(
-  "包含待检测关键词列表 `keywords` 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。",
+    "兼容旧版批量关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。与 `keyword` 同时传入时优先使用 `keyword`。",
+  ).optional(),
+}).refine(
+  (v) => Boolean(v.keyword) || Boolean(v.keywords && v.keywords.length > 0),
+  { message: "keyword 或 keywords 至少提供一个" },
+).describe(
+  "包含待检测关键词 `keyword`（推荐）或兼容旧版 `keywords` 数组的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。",
 );
 
 /**

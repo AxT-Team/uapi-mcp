@@ -101,6 +101,7 @@ async function $do(
     "include_nearby": payload$?.include_nearby,
     "month": payload$?.month,
     "nearby_limit": payload$?.nearby_limit,
+    "region": payload$?.region,
     "timezone": payload$?.timezone,
     "year": payload$?.year,
   });

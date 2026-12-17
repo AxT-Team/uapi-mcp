@@ -48,10 +48,61 @@ export const GetImageBingDailyFormat$zodSchema = z.enum([
   "响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。",
 );
 
+export const GetImageBingDailyMarket = {
+  ZhCN: "zh-CN",
+  EnUS: "en-US",
+  JaJP: "ja-JP",
+  EnGB: "en-GB",
+  DeDE: "de-DE",
+  EnCA: "en-CA",
+  EnIN: "en-IN",
+  FrFR: "fr-FR",
+  FrCA: "fr-CA",
+  ItIT: "it-IT",
+  EsES: "es-ES",
+  PtBR: "pt-BR",
+} as const;
+export type GetImageBingDailyMarket = ClosedEnum<
+  typeof GetImageBingDailyMarket
+>;
+
+export const GetImageBingDailyMarket$zodSchema = z.enum([
+  "zh-CN",
+  "en-US",
+  "ja-JP",
+  "en-GB",
+  "de-DE",
+  "en-CA",
+  "en-IN",
+  "fr-FR",
+  "fr-CA",
+  "it-IT",
+  "es-ES",
+  "pt-BR",
+]).describe("地区/市场代码，默认 `zh-CN`。");
+
+export const GetImageBingDailyTriviaParam = {
+  All: "all",
+  Today: "today",
+  None: "none",
+} as const;
+export type GetImageBingDailyTriviaParam = ClosedEnum<
+  typeof GetImageBingDailyTriviaParam
+>;
+
+export const GetImageBingDailyTriviaParam$zodSchema = z.enum([
+  "all",
+  "today",
+  "none",
+]).describe("问答信息返回模式：`all`、`today` 或 `none`。");
+
 export type GetImageBingDailyRequest = {
   date?: string | undefined;
+  random?: boolean | undefined;
   resolution?: GetImageBingDailyResolution | undefined;
+  market?: GetImageBingDailyMarket | undefined;
   format?: GetImageBingDailyFormat | undefined;
+  trivia?: GetImageBingDailyTriviaParam | undefined;
 };
 
 export const GetImageBingDailyRequest$zodSchema: z.ZodType<
@@ -63,8 +114,17 @@ export const GetImageBingDailyRequest$zodSchema: z.ZodType<
   format: GetImageBingDailyFormat$zodSchema.default("image").describe(
     "响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。",
   ),
+  market: GetImageBingDailyMarket$zodSchema.optional().describe(
+    "地区/市场代码，支持 12 个地区（默认 `zh-CN`）。",
+  ),
+  random: z.boolean().optional().describe(
+    "是否随机返回一张历史壁纸。",
+  ),
   resolution: GetImageBingDailyResolution$zodSchema.default("4k").describe(
     "返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。",
+  ),
+  trivia: GetImageBingDailyTriviaParam$zodSchema.optional().describe(
+    "问答信息返回模式：`all`、`today` 或 `none`。",
   ),
 });
 

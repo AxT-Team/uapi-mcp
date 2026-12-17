@@ -93,6 +93,9 @@ async function $do(
     "activity": payload$.activity,
     "activity_scope": payload$.activity_scope,
     "org": payload$.org,
+    "pinned": payload$.pinned,
+    "repos": payload$.repos,
+    "repos_limit": payload$.repos_limit,
     "user": payload$.user,
   });
 

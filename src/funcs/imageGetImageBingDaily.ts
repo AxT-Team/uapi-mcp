@@ -105,7 +105,10 @@ async function $do(
   const query$ = encodeFormQuery({
     "date": payload$?.date,
     "format": payload$?.format,
+    "market": payload$?.market,
+    "random": payload$?.random,
     "resolution": payload$?.resolution,
+    "trivia": payload$?.trivia,
   });
 
   const headers$ = new Headers(compactMap({

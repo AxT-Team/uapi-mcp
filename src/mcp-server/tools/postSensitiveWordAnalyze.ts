@@ -8,7 +8,7 @@ import { formatResult, ToolDefinition } from "../tools.js";
 
 const args = {
   request: PostSensitiveWordAnalyzeRequest$zodSchema.describe(
-    `包含待检测关键词列表 \`keywords\` 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。`,
+    `包含待检测关键词 \`keyword\`（推荐）或兼容旧版 \`keywords\` 数组的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。`,
   ),
 };
 
