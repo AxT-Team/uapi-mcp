@@ -146,7 +146,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "Uapi Mcp",
-    version: "0.1.2",
+    version: "0.1.3",
     websiteUrl: "https://uapis.cn/docs",
   }, {
     instructions: [
